@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saurabh Computer | Complete IT Solutions</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+:root{
+  --primary:#0a3d91;
+  --accent:#1e90ff;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial;
+  background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url('computer-bg.jpg') no-repeat center/cover fixed;
+  color:#fff;
+}
+
+h1,h2,h3,.logo span{
+  text-shadow:1px 1px 0 #000,2px 2px 0 #111,3px 3px 5px rgba(0,0,0,.6);
+}
+
+header{
+  background:linear-gradient(90deg,#0a3d91,#05265c);
+  position:sticky;top:0;z-index:999;
+}
+.topbar{padding:10px 30px}
+nav a{margin:0 12px;font-size:15px;font-weight:500}
+
+.btn-custom{
+  background:linear-gradient(145deg,#1e90ff,#0a3d91);
+  color:#fff;
+  padding:9px 16px;
+  border-radius:6px;
+  display:inline-block;
+  box-shadow:0 6px 0 #05265c;
+  transition:.2s;
+}
+.btn-custom:hover{
+  transform:translateY(2px);
+  box-shadow:0 3px 0 #05265c;
+}
+
+.hero{
+  padding:90px 20px;
+  text-align:center;
+  background:linear-gradient(rgba(10,61,145,.85),rgba(10,61,145,.85));
+}
+
+section{padding:60px 20px;max-width:1200px;margin:auto}
+h2{text-align:center;margin-bottom:40px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:#fff;
+  color:#000;
+  border-radius:12px;
+  padding:20px;
+  transition:.4s;
+  box-shadow:0 15px 25px rgba(0,0,0,.25);
+}
+.card:hover{transform:translateY(-10px)}
+.card img{width:100%;border-radius:10px}
+.card h3{color:var(--primary)}
+
+.search-box{max-width:400px;margin:0 auto 30px}
+
+.brands span{
+  background:#fff;color:#000;
+  padding:10px 18px;margin:8px;
+  border-radius:6px;display:inline-block;
+}
+
+footer{background:#111;color:#ccc;padding:40px 20px}
+footer h4{color:#fff}
+
+/* Floating WhatsApp */
+.whatsapp-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:#fff;
+  padding:15px 18px;
+  border-radius:50%;
+  font-size:22px;
+  box-shadow:0 6px 15px rgba(0,0,0,.4);
+  z-index:999;
+  text-decoration:none;
+}
+/* PROFESSIONAL TOP NAV BUTTONS */
+header nav a{
+  color:#fff;
+  text-decoration:none;
+  padding:8px 18px;
+  border-radius:25px;
+  font-weight:500;
+  position:relative;
+  transition:all .3s ease;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(6px);
+}
+
+header nav a:hover{
+  background:linear-gradient(135deg,#1e90ff,#0a3d91);
+  color:#fff;
+  box-shadow:0 6px 15px rgba(0,0,0,.35);
+  transform:translateY(-2px);
+}
+
+/* ACTIVE LOOK (HOME by default) */
+header nav a:first-child{
+  background:linear-gradient(135deg,#1e90ff,#0a3d91);
+  box-shadow:0 6px 15px rgba(0,0,0,.35);
+}
+
+/* MOBILE MENU SAFE */
+@media(max-width:768px){
+  header nav a{
+    display:inline-block;
+    margin:6px 0;
+  }
+}
+/* NAVBAR SHADOW ON SCROLL */
+header{
+  transition:all .3s ease;
+}
+
+header.scrolled{
+  box-shadow:0 8px 25px rgba(0,0,0,.45);
+}
+/* NEXT LEVEL NAV BUTTON DESIGN */
+header nav a{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 22px;
+  border-radius:30px;
+  font-weight:600;
+  letter-spacing:.3px;
+  margin:0 6px;
+  position:relative;
+  transition:all .35s ease;
+  background:rgba(255,255,255,0.10);
+  backdrop-filter:blur(6px);
+}
+
+/* Hover Effect */
+header nav a:hover{
+  background:linear-gradient(135deg,#1e90ff,#0a3d91);
+  box-shadow:0 8px 20px rgba(0,0,0,.4);
+  transform:translateY(-2px);
+}
+
+/* Active Look */
+header nav a:first-child{
+  background:linear-gradient(135deg,#1e90ff,#0a3d91);
+  box-shadow:0 8px 20px rgba(0,0,0,.4);
+}
+
+/* Underline Animation */
+header nav a::after{
+  content:'';
+  position:absolute;
+  left:50%;
+  bottom:6px;
+  width:0;
+  height:2px;
+  background:#fff;
+  transition:.3s;
+  transform:translateX(-50%);
+}
+
+header nav a:hover::after{
+  width:60%;
+}
+/* AUTHORIZED BRAND LOGOS – PROFESSIONAL */
+#brands{
+  background:linear-gradient(135deg,#f8f9ff,#eef2ff);
+  border-radius:18px;
+  padding:70px 20px;
+}
+
+#brands-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+.brand-card{
+  background:#fff;
+  border-radius:16px;
+  padding:22px 15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 15px 30px rgba(0,0,0,.15);
+  transition:.4s;
+}
+
+.brand-card img{
+  max-width:110px;
+  max-height:60px;
+  object-fit:contain;
+  margin-bottom:12px;
+  filter:grayscale(100%);
+  transition:.4s;
+}
+
+.brand-card span{
+  font-weight:600;
+  color:#0a3d91;
+  font-size:14px;
+  letter-spacing:.5px;
+}
+
+/* Hover Effect */
+.brand-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 40px rgba(10,61,145,.35);
+}
+
+.brand-card:hover img{
+  filter:grayscale(0%);
+}
+/* ===== AUTHORIZED BRANDS – ENTERPRISE LEVEL ===== */
+#brands{
+  background:linear-gradient(180deg,#f9fbff,#eef3ff);
+  padding:90px 30px;
+  border-radius:24px;
+  position:relative;
+}
+
+#brands::before{
+  content:'AUTHORIZED PARTNERS';
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:12px;
+  letter-spacing:4px;
+  font-weight:700;
+  color:#9aa7c7;
+}
+
+#brands h2{
+  color:#0a3d91;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:55px;
+}
+
+#brands-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:35px;
+  align-items:center;
+}
+
+/* BRAND CARD – CLEAN & CORPORATE */
+.brand-card{
+  background:#fff;
+  border-radius:18px;
+  padding:28px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:
+    0 8px 20px rgba(10,61,145,.12),
+    inset 0 0 0 1px rgba(10,61,145,.06);
+  transition:all .35s ease;
+  position:relative;
+}
+
+/* LOGO */
+.brand-card img{
+  max-width:120px;
+  max-height:65px;
+  object-fit:contain;
+  filter:grayscale(100%) contrast(1.1);
+  opacity:.85;
+  transition:all .35s ease;
+}
+
+/* BRAND NAME */
+.brand-card span{
+  margin-top:14px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.6px;
+  color:#0a3d91;
+  opacity:.85;
+}
+
+/* VERIFIED BADGE */
+.brand-card::after{
+  content:'✔ Authorized';
+  position:absolute;
+  top:14px;
+  right:14px;
+  font-size:10px;
+  font-weight:700;
+  color:#1e90ff;
+  background:rgba(30,144,255,.08);
+  padding:4px 8px;
+  border-radius:20px;
+}
+
+/* HOVER – PREMIUM */
+.brand-card:hover{
+  transform:translateY(-8px);
+  box-shadow:
+    0 18px 40px rgba(10,61,145,.28),
+    inset 0 0 0 1px rgba(10,61,145,.12);
+}
+
+.brand-card:hover img{
+  filter:none;
+  opacity:1;
+}
+
+/* MOBILE POLISH */
+@media(max-width:576px){
+  #brands{
+    padding:70px 15px;
+  }
+  .brand-card{
+    padding:22px 15px;
+  }
+}
+/* ===== AUTO SCROLL AUTHORIZED BRAND STRIP ===== */
+
+#brands{
+  overflow:hidden;
+}
+
+/* Strip container */
+#brands-grid{
+  display:flex;
+  gap:35px;
+  width:max-content;
+  animation:brandScroll 35s linear infinite;
+}
+
+/* Pause on hover (PRO UX) */
+#brands-grid:hover{
+  animation-play-state:paused;
+}
+
+/* Brand card width fix for uniform scroll */
+.brand-card{
+  min-width:180px;
+  flex-shrink:0;
+}
+
+/* Smooth infinite scroll animation */
+@keyframes brandScroll{
+  from{
+    transform:translateX(0);
+  }
+  to{
+    transform:translateX(-50%);
+  }
+}
+
+/* MOBILE SPEED OPTIMIZATION */
+@media(max-width:768px){
+  #brands-grid{
+    animation-duration:25s;
+  }
+}
+/* ===== AUTHORIZED BRANDS – PROFESSIONAL BACKGROUND ===== */
+
+#brands{
+  position:relative;
+  background:
+    linear-gradient(180deg,#f7f9ff 0%, #eef3ff 60%, #e8efff 100%);
+  padding:100px 30px;
+  border-radius:28px;
+  overflow:hidden;
+}
+
+/* Subtle grid pattern (enterprise feel) */
+#brands::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(10,61,145,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,61,145,.05) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+
+/* Soft top & bottom glow */
+#brands::before{
+  content:'';
+  position:absolute;
+  top:-40%;
+  left:-10%;
+  width:120%;
+  height:80%;
+  background:radial-gradient(circle at top,
+    rgba(30,144,255,.15),
+    transparent 70%);
+  pointer-events:none;
+}
+
+/* Keep content above background layers */
+#brands > *{
+  position:relative;
+  z-index:1;
+}
+/* ===== 3D BRAND CARD – ENTERPRISE LEVEL ===== */
+
+#brands-grid{
+  perspective:1200px;
+}
+
+/* Base 3D card */
+.brand-card{
+  position:relative;
+  transform-style:preserve-3d;
+  background:linear-gradient(180deg,#ffffff,#f6f9ff);
+  border-radius:18px;
+  transition:
+    transform .45s ease,
+    box-shadow .45s ease;
+  box-shadow:
+    0 8px 16px rgba(10,61,145,.12),
+    0 22px 40px rgba(10,61,145,.18);
+}
+
+/* Depth layer (fake bottom) */
+.brand-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  background:linear-gradient(180deg,transparent,rgba(10,61,145,.06));
+  transform:translateZ(-1px);
+}
+
+/* Hover – subtle 3D tilt */
+.brand-card:hover{
+  transform:
+    translateY(-10px)
+    rotateX(6deg)
+    rotateY(-6deg);
+  box-shadow:
+    0 18px 35px rgba(10,61,145,.28),
+    0 35px 70px rgba(10,61,145,.35);
+}
+
+/* Lift logo slightly */
+.brand-card img{
+  transform:translateZ(30px);
+}
+
+/* Text depth */
+.brand-card span{
+  transform:translateZ(20px);
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar d-flex justify-content-between align-items-center">
+    <div class="logo d-flex align-items-center">
+      <img src="logo-circle.png" height="45">
+      <span class="ms-2 fw-bold">Saurabh Computer</span>
+    </div>
+    <nav class="d-none d-md-block">
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#services">Services</a>
+      <a href="#brands">Brands</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="logo-circle.png" height="80"><br><br>
+  <h1>Complete IT & Computer Solutions</h1>
+  <p>Laptops • Desktops • Components • Accessories • Services</p>
+  <a href="#products" class="btn-custom">Shop Now</a>
+</div>
+
+<section id="products">
+<h2>Our Products</h2>
+
+<div class="search-box">
+  <input type="text" id="search" class="form-control" placeholder="Search product...">
+</div>
+
+<div class="grid" id="product-grid"></div>
+</section>
+
+<section id="services">
+<h2>IT Services</h2>
+<div class="grid" id="services-grid"></div>
+</section>
+
+<section id="brands" class="brands text-center">
+<h2>Authorized Brands</h2>
+<div id="brands-grid"></div>
+</section>
+<footer id="contact" style="background:#0b0f1a;color:#ccc;">
+  <div class="container py-5">
+    <div class="row gy-4">
+
+      <!-- COMPANY INFO -->
+      <div class="col-md-4">
+        <h4 class="text-white fw-bold">Saurabh Computer</h4>
+        <p class="mt-3">
+          Trusted destination for laptops, desktops, components,
+          accessories & complete IT services.
+        </p>
+        <p class="mb-1">📍 Computer Market, India</p>
+        <p class="mb-1">📞 +91-7704849886</p>
+        <p>✉ info@saurabhcomputer.com</p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-md-2">
+        <h5 class="text-white fw-semibold">Quick Links</h5>
+        <ul class="list-unstyled mt-3">
+          <li><a href="#" class="text-decoration-none text-light">Home</a></li>
+          <li><a href="#products" class="text-decoration-none text-light">Products</a></li>
+          <li><a href="#services" class="text-decoration-none text-light">Services</a></li>
+          <li><a href="#brands" class="text-decoration-none text-light">Brands</a></li>
+          <li><a href="#contact" class="text-decoration-none text-light">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="col-md-3">
+        <h5 class="text-white fw-semibold">Our Services</h5>
+        <ul class="list-unstyled mt-3">
+          <li>Laptop & Desktop Repair</li>
+          <li>OS Installation</li>
+          <li>Virus & Data Recovery</li>
+          <li>Printer Repair</li>
+          <li>Networking & CCTV</li>
+        </ul>
+      </div>
+
+      <!-- BUSINESS HOURS -->
+      <div class="col-md-3">
+        <h5 class="text-white fw-semibold">Business Hours</h5>
+        <p class="mt-3 mb-1">Monday – Sunday</p>
+        <p>09:00 AM – 07:00 PM</p>
+
+        <a href="https://wa.me/7704849886" target="_blank"
+           class="btn btn-success mt-3 w-100">
+          💬 Chat on WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COPYRIGHT -->
+  <div style="background:#060913;" class="text-center py-3">
+    <small>
+      © 2025 <strong>Saurabh Computer</strong>. All Rights Reserved.
+    </small>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/7704849886" target="_blank">💬</a>
+
+<!-- PRODUCT DETAIL MODAL with Carousel & Online Payment -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content text-dark">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body row">
+        <div class="col-md-5">
+          <div id="carouselImages" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner" id="carouselInner"></div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselImages" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselImages" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <p><strong>Brand:</strong> <span id="modalBrand"></span></p>
+          <p><strong>Price:</strong> ₹<span id="modalPrice"></span></p>
+          <p><strong>Warranty:</strong> <span id="modalWarranty"></span></p>
+          <p id="modalDesc"></p>
+          <button class="btn btn-success w-100 mt-2" id="modalWhatsapp">Buy on WhatsApp</button>
+          <button class="btn btn-primary w-100 mt-2" id="modalPay">Pay Online</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QR CODE MODAL -->
+<div class="modal fade" id="qrModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-dark text-center p-3">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalQRTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img id="modalQRImage" src="" class="img-fluid" style="max-width:300px;">
+        <p class="mt-3">Scan this QR code with PhonePe / Google Pay / Paytm to pay.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER="7704849886";
+
+const products=[
+{name:'Laptop',price:45000,brand:'HP / Dell',warranty:'1 Year',desc:'Perfect laptop for office, study and business use.',images:['laptop.jpg','laptop2.jpg']},
+{name:'Desktop PC',price:35000,brand:'Assembled',warranty:'1 Year',desc:'High performance desktop computer.',images:['desktop.jpg','desktop2.jpg']},
+{name:'CPU',price:8000,brand:'Intel / AMD',warranty:'1 Year',desc:'Reliable processor.',images:['cpu.jpg']},
+{name:'RAM',price:3000,brand:'Kingston',warranty:'1 Year',desc:'High speed DDR4 RAM.',images:['ram.jpg']},
+{name:'SSD',price:2500,brand:'Samsung / WD',warranty:'3 Years',desc:'Fast SSD storage.',images:['ssd.jpg']},
+{name:'Graphics Card',price:15000,brand:'NVIDIA / AMD',warranty:'2 Years',desc:'Graphics card for gaming.',images:['gpu.jpg']},
+{name:'Keyboard',price:800,brand:'Logitech',warranty:'6 Months',desc:'Comfortable keyboard.',images:['keyboard.jpg']},
+{name:'Mouse',price:500,brand:'Logitech',warranty:'6 Months',desc:'Smooth mouse.',images:['mouse.jpg']},
+{name:'Printer',price:5000,brand:'Canon / Epson',warranty:'1 Year',desc:'Inkjet printer.',images:['printer.jpg']}, 
+/* CORE COMPONENTS */
+{name:'Motherboard',price:6000,brand:'ASUS / Gigabyte / MSI',warranty:'1 Year',desc:'All chipset motherboards.',images:['motherboard.jpg']},
+{name:'HDD',price:2200,brand:'Seagate / WD',warranty:'2 Years',desc:'Internal Hard Disk.',images:['hdd.jpg']},
+{name:'Power Supply (SMPS)',price:2200,brand:'Corsair / Cooler Master',warranty:'1 Year',desc:'Power supply units.',images:['smps.jpg']},
+{name:'Cabinet / Case',price:1800,brand:'Ant Esports / Zebronics',warranty:'1 Year',desc:'PC Cabinets.',images:['cabinet.jpg']},
+/* PERIPHERALS */
+{name:'Speaker',price:1200,brand:'Zebronics / JBL',warranty:'1 Year',desc:'Computer speakers.',images:['speaker.jpg']},
+{name:'Headphones',price:1500,brand:'Boat / JBL',warranty:'1 Year',desc:'Headphones & headset.',images:['headphones.jpg']},
+{name:'Webcam',price:1800,brand:'Logitech / HP',warranty:'1 Year',desc:'HD webcam.',images:['webcam.jpg']},
+{name:'Joystick',price:2500,brand:'Redgear / Cosmic Byte',warranty:'1 Year',desc:'Gaming joystick.',images:['joystick.jpg']},
+/* NETWORKING */
+{name:'Wi-Fi Router',price:2200,brand:'TP-Link / D-Link',warranty:'1 Year',desc:'All types of routers.',images:['router.jpg']},
+{name:'Wi-Fi Adapter',price:700,brand:'TP-Link',warranty:'1 Year',desc:'USB WiFi adapter.',images:['wifi-adapter.jpg']},
+{name:'Ethernet Cable',price:150,brand:'D-Link',warranty:'No Warranty',desc:'LAN cable.',images:['ethernet.jpg']},
+{name:'Network Card',price:900,brand:'TP-Link',warranty:'1 Year',desc:'PCI network card.',images:['network-card.jpg']},
+/* STORAGE & DRIVES */
+{name:'USB Drive / Pen Drive',price:500,brand:'SanDisk / HP',warranty:'1 Year',desc:'USB flash drive.',images:['pendrive.jpg']},
+{name:'External Hard Drive',price:5500,brand:'WD / Seagate',warranty:'2 Years',desc:'External HDD.',images:['external-hdd.jpg']},
+{name:'Optical Drive (DVD)',price:1500,brand:'LG',warranty:'1 Year',desc:'DVD writer.',images:['dvd.jpg']},
+{name:'Floppy Drive',price:1200,brand:'Generic',warranty:'No Warranty',desc:'Legacy floppy drive.',images:['floppy.jpg']},
+/* CABLES & ADAPTERS */
+{name:'HDMI Cable',price:300,brand:'Portronics',warranty:'No Warranty',desc:'HDMI cable.',images:['hdmi.jpg']},
+{name:'Power Cable',price:250,brand:'Generic',warranty:'No Warranty',desc:'PC power cable.',images:['power-cable.jpg']},
+{name:'AC Adapter / Charger',price:1200,brand:'HP / Dell',warranty:'6 Months',desc:'Laptop chargers.',images:['adapter.jpg']},
+{name:'SATA Cable',price:200,brand:'Generic',warranty:'No Warranty',desc:'SATA data cable.',images:['sata.jpg']},
+/* INTERNAL PARTS (ADVANCED) */
+{name:'CPU Cooler / Heatsink',price:900,brand:'Cooler Master',warranty:'1 Year',desc:'CPU cooling solution.',images:['heatsink.jpg']},
+{name:'Cooling Fan',price:450,brand:'Ant Esports',warranty:'6 Months',desc:'Cabinet cooling fan.',images:['fan.jpg']},
+{name:'Sound Card',price:1300,brand:'Creative',warranty:'1 Year',desc:'PCI sound card.',images:['sound-card.jpg']},
+{name:'BIOS / CMOS Battery',price:120,brand:'Panasonic',warranty:'No Warranty',desc:'CMOS battery.',images:['cmos.jpg']},
+{name:'Expansion Slot Accessories',price:800,brand:'Generic',warranty:'No Warranty',desc:'PCI / PCIe riser.',images:['pcie-riser.jpg']},
+/* PRINTER & SCANNER */{name:'Scanner',price:4200,brand:'Canon / HP',warranty:'1 Year',desc:'Document scanner.',images:['scanner.jpg']}
+];
+const grid=document.getElementById('product-grid');
+function renderProducts(list){
+  grid.innerHTML='';
+  list.forEach((p,i)=>{
+    grid.innerHTML+=`
+    <div class="card">
+      <img src="${p.images[0]}">
+      <h3>${p.name}</h3>
+      <p><strong>₹${p.price}</strong></p>
+      <button class="btn btn-outline-primary w-100 mb-2" onclick="openDetails(${i})">View Details</button>
+      <button class="btn-custom w-100" onclick="orderWhatsApp('${p.name}','${p.price}')">Order on WhatsApp</button>
+    </div>`;
+  });
+}
+renderProducts(products);
+
+document.getElementById('search').addEventListener('keyup',e=>{
+  const v=e.target.value.toLowerCase();
+  renderProducts(products.filter(p=>p.name.toLowerCase().includes(v)));
+});
+
+function orderWhatsApp(name,price){
+  const msg=`Hello Saurabh Computer 👋
+Product: ${name}
+Price: ₹${price}
+Please confirm availability.`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function openDetails(i){
+  const p=products[i];
+  modalTitle.innerText=p.name;
+  modalBrand.innerText=p.brand;
+  modalPrice.innerText=p.price;
+  modalWarranty.innerText=p.warranty;
+  modalDesc.innerText=p.desc;
+
+  const carouselInner=document.getElementById('carouselInner');
+  carouselInner.innerHTML='';
+  p.images.forEach((img,index)=>{
+    carouselInner.innerHTML+=`<div class="carousel-item ${index===0?'active':''}">
+      <img src="${img}" class="d-block w-100 rounded">
+    </div>`;
+  });
+
+  document.getElementById('modalWhatsapp').onclick=()=>orderWhatsApp(p.name,p.price);
+  document.getElementById('modalPay').onclick=()=>payOnlineQRCode(p.name,p.price);
+  
+  new bootstrap.Modal(productModal).show();
+}
+
+/* ONLINE PAYMENT via UPI QR Modal */
+function payOnlineQRCode(name,price){
+  document.getElementById('modalQRTitle').innerText=`Pay ₹${price} for ${name}`;
+  document.getElementById('modalQRImage').src='phonepe_qr.png'; // change to your QR image
+  new bootstrap.Modal(document.getElementById('qrModal')).show();
+}
+
+const services = [
+  {
+    title: "Laptop & Desktop Repair",
+    points: [
+      "Hardware & motherboard repair",
+      "No power / display issue fixing",
+      "Original spare parts support",
+      "Fast same-day service"
+    ]
+  },
+  {
+    title: "OS Installation & Upgrade",
+    points: [
+      "Windows 10 / 11 installation",
+      "Driver & software setup",
+      "Data backup & restore",
+      "Genuine activation support"
+    ]
+  },
+  {
+    title: "Virus & Data Recovery",
+    points: [
+      "Virus / malware removal",
+      "Slow system optimization",
+      "Deleted data recovery",
+      "Security & antivirus setup"
+    ]
+  },
+  {
+    title: "Printer Repair & Service",
+    points: [
+      "Inkjet & laser printer repair",
+      "Cartridge & toner solutions",
+      "Paper jam & error fixing",
+      "Annual maintenance support"
+    ]
+  },
+  {
+    title: "Networking & Wi-Fi Setup",
+    points: [
+      "Office & home networking",
+      "Router & switch configuration",
+      "LAN cable management",
+      "High-speed Wi-Fi optimization"
+    ]
+  },
+  {
+    title: "CCTV Installation",
+    points: [
+      "HD & IP camera installation",
+      "DVR / NVR configuration",
+      "Mobile live viewing setup",
+      "Annual maintenance service"
+    ]
+  }
+];
+
+services.forEach(service => {
+  document.getElementById('services-grid').innerHTML += `
+    <div class="card">
+      <h3>${service.title}</h3>
+      <ul style="padding-left:18px;margin-top:10px">
+        ${service.points.map(p=>`<li>${p}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+});
+/* BRANDS */
+const brands = [
+  {name:'HP',logo:'hp.png'},
+  {name:'Dell',logo:'dell.png'},
+  {name:'Lenovo',logo:'lenovo.png'},
+  {name:'Asus',logo:'asus.png'},
+  {name:'Intel',logo:'intel.png'},
+  {name:'AMD',logo:'amd.png'},
+  {name:'Canon',logo:'canon.png'},
+  {name:'Epson',logo:'epson.png'}
+];
+
+brands.forEach(b=>{
+  document.getElementById('brands-grid').innerHTML += `
+    <div class="brand-card">
+      <img src="${b.logo}" alt="${b.name}">
+      <span>${b.name}</span>
+    </div>
+  `;
+});
+
+window.addEventListener("scroll",()=>{
+  const header=document.querySelector("header");
+  if(window.scrollY>20){
+    header.classList.add("scrolled");
+  }else{
+    header.classList.remove("scrolled");
+  }
+});
+</script>
+
+</body>
+</html>
